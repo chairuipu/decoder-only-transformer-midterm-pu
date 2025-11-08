@@ -1,0 +1,50 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyCharm
+.idea/
+
+# VS Code (optional, if you ever use it)
+.vscode/
+
+# Environment
+.env
+.venv/
+venv/
+ENV/
+env/
+
+# Conda (optional, since you use existing env)
+# But keep env files out just in case
+conda-meta/
+*.yml.lock
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# Model and result artifacts (optional: you may want to commit final results)
+# But during dev, ignore checkpoints
+checkpoints/
+*.ckpt
+*.pth
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# Ignore test scripts (as discussed)
+test_*.py
