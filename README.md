@@ -20,7 +20,7 @@ decoder-only-transformer-midterm-pu/
 │   └── tiny_shakespeare.txt  # 原始数据（已包含，无需额外下载）  
 ├── results/              # 实验结果输出目录  
 │   ├── loss_curve.png    # 训练 loss 曲线图  
-│   └── train_losses.csv  # 每 epoch loss 数值（用于报告表格）  
+│   └── train_losses.csv  # 每 epoch loss 数值（用于报告表格）
 ├── scripts/              # 可执行脚本  
 │   └── run.sh            # 重现实验的 exact 命令  
 ├── requirements.txt      # Python 依赖列表  
