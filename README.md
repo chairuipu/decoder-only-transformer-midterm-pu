@@ -10,7 +10,7 @@
 ## 📁 仓库结构
 本项目严格遵循作业代码开源要求，目录组织如下：
 
-decoder-only-transformer-midterm-pu/
+```decoder-only-transformer-midterm-pu/
 ├── src/                  # 核心源代码
 │   ├── model.py          # Decoder-only Transformer 模型实现
 │   ├── data.py           # 数据加载与预处理
@@ -30,7 +30,7 @@ decoder-only-transformer-midterm-pu/
 │   └── plot_smoothed_loss.ipynb       # 生成平滑对比图的 Jupyter Notebook
 ├── requirements.txt      # Python 依赖列表
 └── README.md             # 项目说明（含运行命令、硬件要求、GitHub 链接）
-
+```
 ## ⚙️ 环境配置
 ### 创建 Conda 环境（Python 3.12）
 ```bash
