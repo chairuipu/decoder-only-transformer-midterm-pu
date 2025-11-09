@@ -129,3 +129,27 @@ class TransformerLM(nn.Module):
         # Output projection to vocab
         logits = self.output_proj(x)  # (B, L, vocab_size)
         return logits
+
+    # 在 src/model.py 的 TransformerLM 类中添加
+    def generate(self, prompt_ids, max_new_tokens, temperature=1.0):
+        """
+        自回归生成文本
+        """
+        self.eval()
+        device = next(self.parameters()).device
+
+        if isinstance(prompt_ids, list):
+            prompt_ids = torch.tensor(prompt_ids, dtype=torch.long).unsqueeze(0)
+        prompt_ids = prompt_ids.to(device)
+
+        generated = prompt_ids.clone()
+
+        for _ in range(max_new_tokens):
+            with torch.no_grad():
+                logits = self(generated)
+                next_token_logits = logits[:, -1, :] / temperature
+                probs = F.softmax(next_token_logits, dim=-1)
+                next_token = torch.multinomial(probs, num_samples=1)
+                generated = torch.cat([generated, next_token], dim=1)
+
+        return generated.squeeze(0).tolist()

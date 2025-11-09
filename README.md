@@ -10,21 +10,26 @@
 ## 📁 仓库结构
 本项目严格遵循作业代码开源要求，目录组织如下：
 
-decoder-only-transformer-midterm-pu/  
-├── src/                  # 核心源代码目录  
-│   ├── model.py          # Decoder-only Transformer 模型实现  
-│   ├── data.py           # Tiny Shakespeare 数据加载与预处理  
-│   ├── train.py          # 训练脚本（含 loss 计算、优化器、保存逻辑）  
-│   └── utils.py          # 工具函数（causal mask、位置编码等）  
-├── data/                 # 数据集目录  
-│   └── tiny_shakespeare.txt  # 原始数据（已包含，无需额外下载）  
-├── results/              # 实验结果输出目录  
-│   ├── loss_curve.png    # 训练 loss 曲线图  
-│   └── train_losses.csv  # 每 epoch loss 数值（用于报告表格）
-├── scripts/              # 可执行脚本  
-│   └── run.sh            # 重现实验的 exact 命令  
-├── requirements.txt      # Python 依赖列表  
-└── README.md             # 本说明文件
+decoder-only-transformer-midterm-pu/
+├── src/                  # 核心源代码
+│   ├── model.py          # Decoder-only Transformer 模型实现
+│   ├── data.py           # 数据加载与预处理
+│   ├── train.py          # 一体化训练脚本（主实验 + 消融实验）
+│   └── utils.py          # 工具函数（causal mask、位置编码等）
+├── data/                 # 数据集目录
+│   └── tiny_shakespeare.txt  # 原始数据（已包含，无需额外下载）
+├── results/              # 实验结果输出目录
+│   ├── loss_curve_ablation.png        # 消融实验对比图（原始）
+│   ├── loss_curve_ablation_smoothed.png # 消融实验对比图（平滑后）
+│   ├── train_losses_full.csv          # 主实验每个 batch 的 loss
+│   └── train_losses_no_pe.csv         # 消融实验每个 batch 的 loss
+│   ├── model_full.pth                 # 主实验训练好的模型
+│   └── model_no_pe.pth                # 消融实验训练好的模型
+├── scripts/              # 可执行脚本
+│   ├── run.sh            # 重现实验的 exact 命令
+│   └── plot_smoothed_loss.ipynb       # 生成平滑对比图的 Jupyter Notebook
+├── requirements.txt      # Python 依赖列表
+└── README.md             # 项目说明（含运行命令、硬件要求、GitHub 链接）
 
 ## ⚙️ 环境配置
 ### 创建 Conda 环境（Python 3.12）
